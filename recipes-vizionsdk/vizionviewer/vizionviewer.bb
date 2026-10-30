@@ -8,8 +8,10 @@ RDEPENDS:${PN}:mx95-nxp-bsp += "bash vizionsdk libjpeg-turbo libxkbcommon mali-i
 
 S = "${UNPACKDIR}"
 
-# These are private plugin libraries, not system libraries
+# These are private bundled libraries, not system libraries.
+# Keep the bundled SDK from competing with vizionsdk as a shlib provider.
 PRIVATE_LIBS = "\
+    libVizionSDK.so.26 \
     libcamera_focus_plugin.so \
     libimage_capture_plugin.so \
     libimu_viewer_3d_plugin.so \
