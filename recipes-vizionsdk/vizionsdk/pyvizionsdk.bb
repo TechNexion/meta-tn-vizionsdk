@@ -1,6 +1,9 @@
 SUMMARY = "TechNexion PyVizionSDK"
-LICENSE = "CLOSED"
-LICENSE_FLAGS = "commercial_tn"
+# pyvizionsdk wheels bundle libVizionSDK: MIT from v26.12.1, plus the media device
+# helpers taken from libcamera (LGPL-2.1-or-later).
+LICENSE = "MIT & LGPL-2.1-or-later"
+LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302 \
+                    file://${COMMON_LICENSE_DIR}/LGPL-2.1-or-later;md5=2a4f4fd2128ea2f65047ee63fbca9f68"
 
 inherit python3native
 
