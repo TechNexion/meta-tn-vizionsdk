@@ -5,7 +5,8 @@ require recipes-vizionsdk/vizionsdk.inc
 # vizionsdk.inc stays CLOSED because vizionviewer.bb shares it.
 LICENSE = "MIT & LGPL-2.1-or-later"
 LICENSE_FLAGS = ""
-LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302 \
+LIC_FILES_CHKSUM = "file://vizionsdk-license/usr/share/doc/vizionsdk/LICENSE;md5=8805add6e3ca093d06ad11f6575c71a2 \
+                    file://vizionsdk-license/usr/share/doc/vizionsdk/THIRD-PARTY-NOTICES;md5=cc792d154a35c3c100a7b7ab4aa1215b \
                     file://${COMMON_LICENSE_DIR}/LGPL-2.1-or-later;md5=2a4f4fd2128ea2f65047ee63fbca9f68"
 
 SRC_URI += "file://88-cyusb.rules"
@@ -13,6 +14,20 @@ SRC_URI += "file://88-cyusb.rules"
 RDEPENDS:${PN} = "libusb1 udev bash"
 
 S = "${UNPACKDIR}"
+
+# LICENSE and THIRD-PARTY-NOTICES ship inside vizionsdk.deb. Pull them out at
+# unpack time so that LIC_FILES_CHKSUM can track them.
+do_unpack[postfuncs] += "vizionsdk_unpack_license"
+vizionsdk_unpack_license() {
+    rm -rf ${UNPACKDIR}/vizionsdk-license
+    mkdir -p ${UNPACKDIR}/vizionsdk-license/deb
+    cd ${UNPACKDIR}/vizionsdk-license/deb
+    ar x ${UNPACKDIR}/vizionsdk.deb
+    tar --no-same-owner -xf data.tar.* -C .. \
+        ./usr/share/doc/vizionsdk/LICENSE ./usr/share/doc/vizionsdk/THIRD-PARTY-NOTICES
+    cd ..
+    rm -rf deb
+}
 
 COMPATIBLE_HOST = "aarch64.*-linux"
 
@@ -24,7 +39,8 @@ do_compile[noexec] = "1"
 # vizionsdk-dev in the Yocto image makes local apt upgrades fail on overwrite.
 PACKAGES = "${PN}"
 
-# Main package: runtime libraries, development files, udev rules, and data files
+# Main package: runtime libraries, development files, udev rules, data files,
+# vizion-ctl firmware pack, and license and third-party notices
 FILES:${PN} = "${libdir}/libVizionSDK.so.* \
                ${libdir}/libVizionSDK.so \
                ${libdir}/cmake/vizionsdk/* \
@@ -32,6 +48,8 @@ FILES:${PN} = "${libdir}/libVizionSDK.so.* \
                ${includedir}/* \
                ${sysconfdir}/udev/rules.d/88-cyusb.rules \
                ${datadir}/vizionsdk/* \
+               ${datadir}/vizion-ctl/* \
+               ${docdir}/vizionsdk/* \
                ${bindir}/vizion-ctl \
 "
 
