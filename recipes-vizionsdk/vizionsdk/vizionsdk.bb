@@ -1,5 +1,13 @@
 require recipes-vizionsdk/vizionsdk.inc
 
+# From v26.12.1 the SDK is MIT. libVizionSDK also compiles in the media device
+# helpers taken from libcamera (platform/linux/media_device, LGPL-2.1-or-later).
+# vizionsdk.inc stays CLOSED because vizionviewer.bb shares it.
+LICENSE = "MIT & LGPL-2.1-or-later"
+LICENSE_FLAGS = ""
+LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302 \
+                    file://${COMMON_LICENSE_DIR}/LGPL-2.1-or-later;md5=2a4f4fd2128ea2f65047ee63fbca9f68"
+
 SRC_URI += "file://88-cyusb.rules"
 
 RDEPENDS:${PN} = "libusb1 udev bash"
