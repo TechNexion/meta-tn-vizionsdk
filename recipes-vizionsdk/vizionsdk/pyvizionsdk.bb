@@ -1,19 +1,19 @@
 SUMMARY = "TechNexion PyVizionSDK"
-# pyvizionsdk wheels bundle libVizionSDK: MIT from v26.12.1, plus the media device
-# helpers taken from libcamera (LGPL-2.1-or-later).
-LICENSE = "MIT & LGPL-2.1-or-later"
-LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302 \
-                    file://${COMMON_LICENSE_DIR}/LGPL-2.1-or-later;md5=2a4f4fd2128ea2f65047ee63fbca9f68"
+# pyvizionsdk wheels bundle libVizionSDK: MIT from v26.12.1, without the
+# LGPL-2.1-or-later media device helpers from v26.12.2.
+LICENSE = "MIT"
+LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 
 inherit python3native
 
 MANYLINUX_VER = "2_31"
-PYVIZIONSDK_VER = "26.12.1"
+PYVIZIONSDK_VER = "26.12.2"
 
 do_install[network] = "1"
 
 DEPENDS = "python3-pip-native"
 RDEPENDS:${PN} = "\
+    libusb1 \
     python3-core \
     python3-numpy \
     python3-curses \
